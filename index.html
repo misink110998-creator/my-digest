@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Новостной дайджест — 30.11–01.12.2026</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #f5f5f2;
+  color: #1e1e1e;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+
+/* Header */
+.header {
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.07);
+  margin-bottom: 16px;
+}
+.header h1 { font-size: 1.5rem; margin-bottom: 8px; }
+.header .meta { font-size: .9rem; color: #555; }
+.header .params { margin-top: 12px; font-size: .85rem; color: #666; background: #f0f2f5; border-radius: 8px; padding: 10px 14px; }
+.header .params strong { color: #2f4f6f; }
+
+/* Sticky filter panel */
+.filters {
+  position: sticky; top: 0; z-index: 100;
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.1);
+  margin-bottom: 20px;
+}
+.filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.filter-row:last-child { margin-bottom: 0; }
+.filter-label { font-size: .8rem; font-weight: 600; color: #555; min-width: 60px; text-transform: uppercase; letter-spacing: .5px; }
+.chip {
+  font-family: inherit;
+  font-size: .82rem;
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid #d0d0d0;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  transition: all .15s;
+}
+.chip:hover { border-color: #2f4f6f; color: #2f4f6f; }
+.chip.active { background: #2f4f6f; color: #fff; border-color: #2f4f6f; }
+
+/* Region headers */
+h2.region {
+  font-size: 1.3rem;
+  margin: 28px 0 14px;
+  scroll-margin-top: 130px;
+}
+
+/* Cards */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  margin-bottom: 14px;
+  scroll-margin-top: 130px;
+}
+.card.hidden { display: none; }
+.card-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+.card-meta { font-size: .8rem; color: #777; margin-bottom: 10px; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.badge {
+  font-size: .75rem;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.badge.good { background: #d4edda; color: #155724; }
+.badge.bad { background: #f8d7da; color: #721c24; }
+.badge.neutral { background: #e2e3e5; color: #383d41; }
+.badge.industry { background: #e8ecf1; color: #2f4f6f; }
+.summary-box {
+  font-size: .95rem;
+  margin-bottom: 10px;
+  scroll-margin-top: 130px;
+}
+details { margin-bottom: 10px; }
+summary {
+  cursor: pointer;
+  font-size: .85rem;
+  color: #2f4f6f;
+  font-weight: 600;
+  user-select: none;
+}
+details p { font-size: .92rem; margin-top: 8px; color: #444; }
+.comment {
+  font-size: .88rem;
+  color: #555;
+  font-style: italic;
+  border-left: 3px solid #2f4f6f;
+  padding-left: 12px;
+  margin-top: 10px;
+}
+
+/* Empty state */
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: #888;
+  font-size: 1rem;
+  display: none;
+}
+
+/* Summary button */
+.btn-summary {
+  font-family: inherit;
+  font-size: .85rem;
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 1px solid #2f4f6f;
+  background: #2f4f6f;
+  color: #fff;
+  cursor: pointer;
+  margin-top: 16px;
+}
+.btn-summary:hover { opacity: .85; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="header">
+  <h1>📰 Новостной дайджест</h1>
+  <div class="meta">Период: <strong>30 ноября – 1 декабря 2026</strong> · Сгенерировано: 1 декабря 2026</div>
+  <div class="params">
+    <strong>Применённые фильтры:</strong><br>
+    Регионы: Мир, Россия, Крым &nbsp;|&nbsp; Отрасли: все 10 &nbsp;|&nbsp; Лимит: 5 на регион<br>
+    <em>Значения по умолчанию: период (вчера+сегодня), регионы, отрасли, лимит.</em>
+  </div>
+</div>
+
+<div class="filters">
+  <div class="filter-row">
+    <span class="filter-label">Регион:</span>
+    <button type="button" class="chip active" data-region-filter="all">Все</button>
+    <button type="button" class="chip" data-region-filter="world">Мир</button>
+    <button type="button" class="chip" data-region-filter="russia">Россия</button>
+    <button type="button" class="chip" data-region-filter="crimea">Крым</button>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">Отрасль:</span>
+    <button type="button" class="chip active" data-filter="all">Все</button>
+    <button type="button" class="chip" data-filter="politics">Политика</button>
+    <button type="button" class="chip" data-filter="economy">Экономика</button>
+    <button type="button" class="chip" data-filter="medicine">Медицина</button>
+    <button type="button" class="chip" data-filter="sport">Спорт</button>
+    <button type="button" class="chip" data-filter="culture">Культура</button>
+    <button type="button" class="chip" data-filter="tech">Технологии</button>
+    <button type="button" class="chip" data-filter="incidents">Происшествия</button>
+    <button type="button" class="chip" data-filter="security">Безопасность</button>
+    <button type="button" class="chip" data-filter="infrastructure">Инфраструктура</button>
+    <button type="button" class="chip" data-filter="society">Общество</button>
+  </div>
+</div>
+
+<!-- ===== МИР ===== -->
+<h2 class="region" data-region-header="world">🌍 Мир</h2>
+
+<div class="card" data-region="world" data-industry="politics">
+  <div class="card-title">В Испании правые партии победили на выборах</div>
+  <div class="card-meta">30.11.2026 · Globe TV / Open Chronicle</div>
+  <div class="badges">
+    <span class="badge neutral">нейтрально</span>
+    <span class="badge industry">Политика</span>
+  </div>
+  <div class="summary-box">Консерваторы и правокрылые силы Испании одержали победу на парламентских выборах.</div>
+  <details>
+    <summary>Подробнее</summary>
+    <p>По итогам голосования консервативные и правые партии Испании получили большинство в парламенте. Победа открывает путь к формированию нового правительства и смене политического курса страны. Оппозиционные левые силы признали результат. Аналитики ждут ускорения дискуссии о бюджете и миграционной политике.</p>
+  </details>
+  <div class="comment">Испанская политика снова «переключила рельсы» — теперь поезд едет направо. Зрители политических драм могут обновлять подписку.</div>
+</div>
+
+<div class="card" data-region="world" data-industry="politics">
+  <div class="card-title">Ким Чен Ын отправился с государственным визитом в Китай</div>
+  <div class="card-meta">01.12.2026 · Reuters / SBS</div>
+  <div class="badges">
+    <span class="badge neutral">нейтрально</span>
+    <span class="badge industry">Политика</span>
+  </div>
+  <div class="summary-box">Лидер КНДР Ким Чен Ын прибыл в Китай на государственную встречу с Си Цзиньпином.</div>
+  <details>
+    <summary>Подробнее</summary>
+    <p>Северокорейский лидер Ким Чен Ын выехал в Китай с официальным визитом, где запланирована встреча с председателем КНР Си Цзиньпином. Поездка происходит на фоне усиления дипломатической активности в Азии. Наблюдатели считают визит сигналом о состоянии отношений двух стран и их позиции по региональным вопросам.</p>
+  </details>
+  <div class="comment">Дипломатический «тёплый чай» между Пхеньяном и Пекином — редкий глоток предсказуемости в азиатской повестке.</div>
+</div>
+
+<div class="card" data-region="world" data-industry="economy">
+  <div class="card-title">Администрация США объявила о новых пошлинах для 14 торговых партнёров</div>
+  <div class="card-meta">30.11.2026 · Democracy Now</div>
+  <div class="badges">
+    <span class="badge bad">негативно</span>
+    <span class="badge industry">Экономика</span>
+  </div>
+  <div class="summary-box">США готовят пошлины до 40% в отношении Китая, Индии, Японии и ЕС.</div>
+  <details>
+    <summary>Подробнее</summary>
+    <p>Администрация президента США анонсировала планы ввести новые пошлины против 14 крупных торговых партнёров, включая Китай, Индию, Японию и Европейский союз. Ставки могут достигать 40%. Решение обостряет торговую напряжённость и может затронуть мировые цепочки поставок. Бизнес уже оценивает риски для цен и экспорта.</p>
+  </details>
+  <div class="comment">14 партнёров, 40% — звучит как меню в дорогом ресторане, только аппетита у мировой торговли это не добавляет.</div>
+</div>
+
+<div class="card" data-region="world" data-industry="security">
+  <div class="card-title">США ударили по судну в Карибском море, шестеро погибших</div>
+  <div class="card-meta">01.12.2026 · Reuters</div>
+  <div class="badges">
+    <span class="badge bad">негативно</span>
+    <span class="badge industry">Безопасность</span>
+  </div>
+  <div class="summary-box">Южное командование США сообщило об ударе по судну в Карибском бассейне.</div>
+  <details>
+    <summary>Подробнее</summary>
+    <p>Южное командование Вооружённых сил США заявило, что в понедельник провело удар по судну в Карибском море. Сообщается о шести погибших. Детали инцидента уточняются. Событие усилило напряжённость в регионе, где ранее активизировались операции против нелегальных перевозок.</p>
+  </details>
+  <div class="comment">Шесть жизней — не цифра в сводке, а шесть историй, которые оборвались. Надеемся, что расследование даст ясность.</div>
+</div>
+
+<div class="card" data-region="world" data-industry="incidents">
+  <div class="card-title">Лос-Анджелес готовится к смертельно опасным паводкам</div>
+  <div class="card-meta">01.12.2026 · Globe TV</div>
+  <div class="badges">
+    <span class="badge bad">негативно</span>
+    <span class="badge industry">Происшествия</span>
+  </div>
+  <div class="summary-box">В Лос-Анджелесе ожидают сильные ливни и риск внезапного разлива рек.</div>
+  <details>
+    <summary>Подробнее</summary>
+    <p>Власти Лос-Анджелеса предупредили жителей об угрозе опасных разливов из-за мощного шторма. Прогнозируются интенсивные осадки, способные вызвать внезапные паводки. Местным жителям рекомендовано избегать низин и горных участков. Метеорологи следят за развитием ситуации.</p>
+  </details>
+  <div class="comment">Город, привыкший к солнцу, внезапно получает урок гидрологии. Надеюсь, зонт в багажнике у каждого калифорнийца нашёлся.</div>
+</div>
+
+<!-- ===== РОССИЯ ===== -->
+<h2 class="region" data-region-header="russia">🇷🇺 Россия</h2>
+
+<div class="card" data-region="russia" data-industry="politics">
+  <div class="card-title">Путин подписал закон о федеральном бюджете на 2027–2029 годы</div>
+  <div class="card-meta">01.12.2026 · ЭХО</div>
+  <div class="badges">
+    <span class="badge neutral">нейтрально</span>
+    <span class="badge industry">Политика</span>
+  </div>
+  <div class="summary-box">Подписан бюджет на три года; военные расходы в 2027 году достигнут 17,1 трлн рублей.</div>
+  <details>
+    <summary>Подробнее</summary>
+    <p>Владимир Путин подписал закон о федеральном бюджете на 2027–2029 годы. По данным СМИ, военные расходы в 2027 году достигнут 17,1 трлн рублей. Документ определяет объёмы расходов на здравоохранение, образование, социальные выплаты и оборону. Бюджет станет основой финансового планирования страны на ближайшие три года.</p>
+  </details>
+  <div class="comment">Три года вперёд — как пятилетний план, только короче. Главное, чтобы цифры в документе не разошлись с цифрами в кошельках.</div>
+</div>
+
+<div class="card" data-region="russia" data-industry="economy">
+  <div class="card-title">С 1 декабря в России вступают в силу новые экономические правила</div>
+  <div class="card-meta">01.12.2026 · Первый канал / Известия</div>
+  <div class="badges">
+    <span class="badge neutral">нейтрально</span>
+    <span class="badge industry">Экономика</span>
+  </div>
+  <div class="summary-box">Возобновляется льготное автокредитование, введён технологический сбор на электронику.</div>
+  <details>
+    <summary>Подробнее</summary>
+    <p>С 1 декабря возвращается программа льготного автокредитования и лизинга за счёт лимитов на 2027 год, сообщил первый вице-премьер Денис Мантуров. Одновременно производители и импортеры отдельных видов электроники начнут платить технологический сбор (для смартфонов — около 250–496 руб., для ноутбуков — 500–992 руб.). Также меняется порядок возврата железнодорожных билетов. Изменения затронут покупателей техники и автовладельцев.</p>
+  </details>
+  <div class="comment">Автокредит стал дешевле, а смартфон — дороже. Экономика работает как качели: одна чашка поднимается, другая опускается.</div>
+</div>
+
+<div class="card" data-region="russia" data-industry="security">
+  <div class="card-title">Четыре человека погибли при атаках ВСУ на Белгородскую область</div>
+  <div class="card-meta">30.11.2026 · Известия</div>
+  <div class="badges">
+    <span class="badge bad">негативно</span>
+    <span class="badge industry">Безопасность</span>
+  </div>
+  <div class="summary-box">При обстрелах Белгородской области погибли четыре человека, девять ранены.</div>
+  <details>
+    <summary>Подробнее</summary>
+    <p>По сообщению СМИ, в результате атак со стороны ВСУ на Белгородскую область погибли четыре человека и ещё девять получили ранения. Региональные власти организовали работу экстренных служб. Информация о разрушениях уточняется. Инцидент стал одним из наиболее тяжёлых за последние дни в приграничных районах.</p>
+  </details>
+  <div class="comment">Каждая такая сводка — это семьи, дома, жизни. Слова здесь бессильны; важно, чтобы помощь дошла быстро и адресно.</div>
+</div>
+
+<div class="card" data-region="russia" data-industry="infrastructure">
+  <div class="card-title">В Петербурге определили места шести новых станций Кольцевой линии метро</div>
+  <div class="card-meta">01.12.2026 · АиФ СПб</div>
+  <div class="badges">
+    <span class="badge good">позитивно</span>
+    <span class="badge industry">Инфраструктура</span>
+  </div>
+  <div class="summary-box">Губернатор одобрил расположение шести будущих станций Кольцевой линии метрополитена.</div>
+  <details>
+    <summary>Подробнее</summary>
+    <p>Александр Беглов одобрил размещение шести новых станций Кольцевой линии метро Санкт-Петербурга. Это часть плана расширения подземки города. Строительство должно улучшить транспортную доступность районов. Решение принято на фоне обсуждения дальнейшей модернизации петербургского метро.</p>
+  </details>
+  <div class="comment">Шесть новых станций — как шесть дополнительных «дырок» для воздуха в городском транспорте. Петербург становится всё более «кольцевым».</div>
+</div>
+
+<div class="card" data-region="russia" data-industry="medicine">
+  <div class="card-title">С 1 декабря в сфере медицины появятся новые правила, включая бесплатное ЭКО</div>
+  <div class="card-meta">30.11.2026 · Первый канал</div>
+  <div class="badges">
+    <span class="badge good">позитивно</span>
+    <span class="badge industry">Медицина</span>
+  </div>
+  <div class="summary-box">С начала декабря меняются правила оказания медицинских услуг, расширяется доступ к ЭКО.</div>
+  <details>
+    <summary>Подробнее</summary>
+    <p>С 1 декабря 2026 года в сфере здравоохранения вступают в силу ряд изменений, затрагивающих получателей медицинских услуг. Среди них — расширение программ вспомогательных репродуктивных технологий, включая бесплатное ЭКО для отдельных категорий граждан. Также обсуждается ужесточение контроля за обращением лекарственных средств. Нововведения направлены на повышение доступности медпомощи.</p>
+  </details>
+  <div class="comment">Бесплатное ЭКО — новость, которую хочется обнять. Ещё один шаг к тому, чтобы медицина была ближе, а не дальше от людей.</div>
+</div>
+
+<!-- ===== КРЫМ ===== -->
+<h2 class="region" data-region-header="crimea">🏝 Крым</h2>
+
+<div class="card" data-region="crimea" data-industry="security">
+  <div class="card-title">Ночью в Крыму и Севастополе объявляли воздушную тревогу</div>
+  <div class="card-meta">01.12.2026 · РИА Новости Крым</div>
+  <div class="badges">
+    <span class="badge bad">негативно</span>
+    <span class="badge industry">Безопасность</span>
+  </div>
+  <div class="summary-box">В ночь на 1 декабря в Крыму объявили угрозу ракетных ударов, над Севастополем звучали сирены.</div>
+  <details>
+    <summary>Подробнее</summary>
+    <p>В ночь на вторник в Крыму объявили угрозу ракетных ударов со стороны ВСУ, над Севастополем звучали сирены воздушной тревоги. Беспилотную опасность объявили в 00:50, через полтора часа — ракетную; угроза была снята в 3:37. Об работе ПВО не сообщалось. Глава Севастополя Михаил Развожаев публиковал сообщения о введении и отбое тревоги.</p>
+  </details>
+  <div class="comment">Ночь, сирены, ожидание — состояние, которое не должно стать нормой. Радует, что угроза снята, но спокойствие — роскошь, которую хочется вернуть навсегда.</div>
+</div>
+
+<div class="card" data-region="crimea" data-industry="infrastructure">
+  <div class="card-title">Крымский мост закрыт для автомобилей, введены ограничения электроснабжения</div>
+  <div class="card-meta">01.12.2026 · РИА Новости Крым</div>
+  <div class="badges">
+    <span class="badge bad">негативно</span>
+    <span class="badge industry">Инфраструктура</span>
+  </div>
+  <div class="summary-box">Мост закрыт для машин, на полуострове действуют ограничения потребления электроэнергии.</div>
+  <details>
+    <summary>Подробнее</summary>
+    <p>Крымский мост по-прежнему закрыт для движения автомобильного транспорта, поезда и электрички идут в штатном режиме. На полуострове введены ограничения режима потребления электрической мощности: в Симферополе и его районе есть улицы без света, в Севастополе действует график подачи «2 через 6 часов». Ограничения связаны с дефицитом энергомощностей.</p>
+  </details>
+  <div class="comment">«2 через 6» — новый ритм жизни в Севастополе. Свет как музыкальный темп: включил, выключил, подожди. Надеюсь, генераторы грелись не слишком долго.</div>
+</div>
+
+<div class="card" data-region="crimea" data-industry="infrastructure">
+  <div class="card-title">Непогода остановила морской транспорт в Севастополе</div>
+  <div class="card-meta">01.12.2026 · РИА Новости Крым</div>
+  <div class="badges">
+    <span class="badge bad">негативно</span>
+    <span class="badge industry">Инфраструктура</span>
+  </div>
+  <div class="summary-box">Из-за непогоды приостановлены рейсы катеров и парома, автобусы ходят по изменённому графику.</div>
+  <details>
+    <summary>Подробнее</summary>
+    <p>Утром во вторник в Севастополе приостановлены рейсы катеров и парома из-за неблагоприятных погодных условий. Общественный транспорт работает по изменённому графику: часть троллейбусных маршрутов временно не работает, интервалы увеличены. Гидрометцентр прогнозирует ветреную холодную погоду с гололёдом на дорогах.</p>
+  </details>
+  <div class="comment">Море в декабре — не тот собеседник, который идёт на компромисс. Паромы отдыхают, пассажиры терпят. Зимняя классика.</div>
+</div>
+
+<div class="card" data-region="crimea" data-industry="incidents">
+  <div class="card-title">В Севастополе на пешеходном переходе насмерть сбили мужчину</div>
+  <div class="card-meta">01.12.2026 · РИА Новости Крым</div>
+  <div class="badges">
+    <span class="badge bad">негативно</span>
+    <span class="badge industry">Происшествия</span>
+  </div>
+  <div class="summary-box">Утром во вторник в Севастополе произошло смертельное ДТП на «зебре».</div>
+  <details>
+    <summary>Подробнее</summary>
+    <p>Утром во вторник в Севастополе на пешеходном переходе автомобиль сбил мужчину — пострадавший погиб. Обстоятельства происшествия выясняются. Полиция проводит проверку. Подробности о виновнике и условиях аварии не раскрываются.</p>
+  </details>
+  <div class="comment">«Зебра» должна быть местом, где человек в безопасности, а не местом трагедии. Пусть проверка даст ответ, а дороги станут безопаснее.</div>
+</div>
+
+<div class="card" data-region="crimea" data-industry="society">
+  <div class="card-title">МЧС объявило экстренное предупреждение о сильном ветре в Крыму</div>
+  <div class="card-meta">01.12.2026 · РИА Новости Крым</div>
+  <div class="badges">
+    <span class="badge neutral">нейтрально</span>
+    <span class="badge industry">Общество</span>
+  </div>
+  <div class="summary-box">1–2 декабря в Крыму сохранится сильный северо-восточный ветер 17–22 м/с.</div>
+  <details>
+    <summary>Подробнее</summary>
+    <p>Крымский гидрометеоцентр объявил экстренное предупреждение: 1 и 2 декабря в регионе сохранится сильный северо-восточный ветер силой 17–22 м/с. МЧС рекомендует исключить выход на открытую воду и избегать нахождения рядом с деревьями и рекламными конструкциями. На дорогах ожидается гололедица.</p>
+  </details>
+  <div class="comment">Ветер 22 м/с — это когда шапку держишь двумя руками, а душу — одной. Берегите себя и не спорьте с природой.</div>
+</div>
+
+<div class="empty" id="empty-state">По выбранным фильтрам новостей не найдено. Попробуйте изменить регион или отрасль.</div>
+
+<button type="button" class="btn-summary" id="btn-top">⬆ Итоги / Наверх</button>
+
+</div><!-- /.wrap -->
+
+<script>
+(function() {
+  var state = { region: 'all', industry: 'all' };
+
+  var cards = document.querySelectorAll('.card');
+  var headers = document.querySelectorAll('h2.region[data-region-header]');
+  var emptyEl = document.getElementById('empty-state');
+
+  function applyFilters() {
+    var visibleCount = 0;
+    var regionVisible = { world: false, russia: false, crimea: false };
+
+    cards.forEach(function(card) {
+      var r = card.getAttribute('data-region');
+      var i = card.getAttribute('data-industry');
+      var showR = (state.region === 'all' || state.region === r);
+      var showI = (state.industry === 'all' || state.industry === i);
+      if (showR && showI) {
+        card.classList.remove('hidden');
+        visibleCount++;
+        regionVisible[r] = true;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    headers.forEach(function(h) {
+      var key = h.getAttribute('data-region-header');
+      h.style.display = regionVisible[key] ? '' : 'none';
+    });
+
+    emptyEl.style.display = visibleCount === 0 ? 'block' : 'none';
+  }
+
+  // Region buttons
+  document.querySelectorAll('[data-region-filter]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      state.region = this.getAttribute('data-region-filter');
+      document.querySelectorAll('[data-region-filter]').forEach(function(b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      applyFilters();
+    });
+  });
+
+  // Industry buttons
+  document.querySelectorAll('[data-filter]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      state.industry = this.getAttribute('data-filter');
+      document.querySelectorAll('[data-filter]').forEach(function(b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      applyFilters();
+    });
+  });
+
+  // Scroll-to-top button
+  document.getElementById('btn-top').addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  applyFilters();
+})();
+</script>
+</body>
+</html>
