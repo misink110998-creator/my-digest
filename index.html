@@ -3,524 +3,304 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Новостной дайджест — 1 ноября 2026</title>
+<title>Новостной дайджест · 01–02.12.2026</title>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-  background: #f5f5f2;
-  color: #1e1e1e;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.55;
-}
-.wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
-
-/* Header */
-.header {
-  background: #fff;
-  border-radius: 12px;
-  padding: 28px 24px;
-  box-shadow: 0 1px 4px rgba(0,0,0,.07);
-  margin-bottom: 16px;
-}
-.header h1 { font-size: 1.5rem; margin-bottom: 8px; }
-.header .meta { font-size: .9rem; color: #555; }
-.header .params { margin-top: 12px; font-size: .85rem; color: #666; background: #f0f2f5; border-radius: 8px; padding: 10px 14px; }
-.header .params strong { color: #2f4f6f; }
-
-/* Sticky filter panel */
-.filters {
-  position: sticky; top: 0; z-index: 100;
-  background: #fff;
-  border-radius: 12px;
-  padding: 14px 16px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.1);
-  margin-bottom: 20px;
-}
-.filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-.filter-row:last-child { margin-bottom: 0; }
-.filter-label { font-size: .8rem; font-weight: 600; color: #555; min-width: 60px; text-transform: uppercase; letter-spacing: .5px; }
-.chip {
-  font-family: inherit;
-  font-size: .82rem;
-  padding: 5px 14px;
-  border-radius: 20px;
-  border: 1px solid #d0d0d0;
-  background: #fff;
-  color: #333;
-  cursor: pointer;
-  transition: all .15s;
-}
-.chip:hover { border-color: #2f4f6f; color: #2f4f6f; }
-.chip.active { background: #2f4f6f; color: #fff; border-color: #2f4f6f; }
-.hint { font-size: .72rem; color: #999; margin-left: 4px; }
-
-/* Region headers */
-h2.region {
-  font-size: 1.3rem;
-  margin: 28px 0 14px;
-  scroll-margin-top: 130px;
-}
-
-/* Cards */
-.card {
-  background: #fff;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 1px 4px rgba(0,0,0,.06);
-  margin-bottom: 14px;
-  scroll-margin-top: 130px;
-}
-.card.hidden { display: none; }
-.card-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
-.card-meta { font-size: .8rem; color: #777; margin-bottom: 10px; }
-.badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-.badge {
-  font-size: .75rem;
-  padding: 3px 10px;
-  border-radius: 12px;
-  font-weight: 600;
-}
-.badge.good { background: #d4edda; color: #155724; }
-.badge.bad { background: #f8d7da; color: #721c24; }
-.badge.neutral { background: #e2e3e5; color: #383d41; }
-.badge.industry { background: #e8ecf1; color: #2f4f6f; }
-.summary-box {
-  font-size: .95rem;
-  margin-bottom: 10px;
-  scroll-margin-top: 130px;
-}
-details { margin-bottom: 10px; }
-summary {
-  cursor: pointer;
-  font-size: .85rem;
-  color: #2f4f6f;
-  font-weight: 600;
-  user-select: none;
-}
-details p { font-size: .92rem; margin-top: 8px; color: #444; }
-.comment {
-  font-size: .88rem;
-  color: #555;
-  font-style: italic;
-  border-left: 3px solid #2f4f6f;
-  padding-left: 12px;
-  margin-top: 10px;
-}
-
-/* Empty state */
-.empty {
-  text-align: center;
-  padding: 40px 20px;
-  color: #888;
-  font-size: 1rem;
-  display: none;
-}
-
-/* Summary / итоги */
-.conclusions {
-  background: #fff;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 1px 4px rgba(0,0,0,.06);
-  margin-top: 32px;
-}
-.conclusions h2 { font-size: 1.2rem; margin-bottom: 14px; }
-.conclusions ol { padding-left: 20px; }
-.conclusions li { margin-bottom: 10px; font-size: .95rem; }
-
-/* Top button */
-.btn-top {
-  font-family: inherit;
-  font-size: .85rem;
-  padding: 8px 18px;
-  border-radius: 20px;
-  border: 1px solid #2f4f6f;
-  background: #2f4f6f;
-  color: #fff;
-  cursor: pointer;
-  margin-top: 20px;
-}
-.btn-top:hover { opacity: .85; }
+  :root{
+    --bg:#f5f5f2; --card:#ffffff; --text:#1e1e1e; --muted:#6b6b6b;
+    --accent:#2f4f6f; --line:#e6e6e0;
+    --good:#2e7d32; --bad:#c62828; --neutral:#616161;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px; line-height:1.55;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:20px 16px 60px;}
+  header.masthead{
+    background:var(--card); border-radius:12px; padding:20px 22px; box-shadow:0 1px 3px rgba(0,0,0,.08);
+    margin-bottom:16px;
+  }
+  header.masthead h1{margin:0 0 8px; font-size:24px; letter-spacing:.2px;}
+  .meta{font-size:14px; color:var(--muted);}
+  .meta b{color:var(--text);}
+  .defaults-note{
+    margin-top:10px; font-size:13px; background:#eef2f6; border-left:3px solid var(--accent);
+    padding:8px 12px; border-radius:6px; color:#33475b;
+  }
+  .filter-panel{
+    position:sticky; top:0; z-index:20; background:rgba(245,245,242,.96);
+    backdrop-filter:blur(4px); padding:12px 0; margin-bottom:8px;
+    border-bottom:1px solid var(--line);
+  }
+  .filter-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:6px 0;}
+  .filter-row .label{font-size:13px; font-weight:600; color:var(--muted); min-width:64px;}
+  button.chip{
+    font-family:inherit; cursor:pointer; border:1px solid var(--line); background:var(--card);
+    color:var(--text); border-radius:999px; padding:6px 14px; font-size:14px; transition:.15s;
+  }
+  button.chip:hover{border-color:var(--accent);}
+  button.chip.active{background:var(--accent); color:#fff; border-color:var(--accent);}
+  h2.region{
+    font-size:20px; margin:28px 0 12px; scroll-margin-top:130px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card{
+    background:var(--card); border-radius:12px; padding:16px 18px; margin-bottom:14px;
+    box-shadow:0 1px 3px rgba(0,0,0,.08);
+  }
+  .card h3{margin:0 0 6px; font-size:17px; line-height:1.35;}
+  .badges{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;}
+  .badge{font-size:12px; padding:3px 10px; border-radius:999px; font-weight:600;}
+  .badge.tone-good{background:#e6f4e7; color:var(--good);}
+  .badge.tone-bad{background:#fdecec; color:var(--bad);}
+  .badge.tone-neutral{background:#ececec; color:var(--neutral);}
+  .badge.industry{background:#eef2f6; color:#33475b; font-weight:500;}
+  .src{font-size:13px; color:var(--muted); margin-bottom:10px;}
+  .block-label{font-size:12px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted); font-weight:700; margin:10px 0 3px;}
+  .summary-short{margin:0;}
+  details.more{margin-top:8px;}
+  details.more summary{cursor:pointer; font-size:14px; color:var(--accent); font-weight:600; list-style:none;}
+  details.more summary::-webkit-details-marker{display:none;}
+  details.more[open] summary{margin-bottom:6px;}
+  .summary-long{font-size:15px; color:#333; margin:0;}
+  .comment{
+    margin-top:12px; padding:10px 12px; background:#faf7ef; border-left:3px solid #d9c48a;
+    border-radius:6px; font-size:14px; color:#5a4a22;
+  }
+  .comment::before{content:"Комментарий агента: "; font-weight:700;}
+  .empty-state{
+    text-align:center; padding:40px 20px; color:var(--muted); background:var(--card);
+    border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,.06); margin-top:16px;
+  }
+  .summary-box{
+    background:var(--card); border-radius:12px; padding:20px 22px; margin-top:30px;
+    box-shadow:0 1px 3px rgba(0,0,0,.08); scroll-margin-top:130px;
+  }
+  .summary-box h2{margin:0 0 12px; font-size:20px;}
+  .summary-box ol{margin:0; padding-left:20px;}
+  .summary-box li{margin-bottom:10px;}
+  .jump-btn{margin-top:10px;}
+  footer{margin-top:30px; font-size:12px; color:var(--muted); text-align:center;}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<div class="header">
-  <h1>📰 Новостной дайджест</h1>
-  <div class="meta">Период: <strong>1 ноября 2026</strong> · Сгенерировано: 1 декабря 2026</div>
-  <div class="params">
-    <strong>Применённые фильтры:</strong><br>
-    Период: 01.11.2026 (указан пользователем) &nbsp;|&nbsp; Регионы: Мир, Россия, Крым (по умолчанию)<br>
-    Отрасли: все 10 (по умолчанию) &nbsp;|&nbsp; Лимит: 5 на регион (по умолчанию)<br>
-    Фильтры: <em>множественный выбор</em> — можно выбрать несколько регионов и отраслей одновременно.
+  <header class="masthead">
+    <h1>📰 Новостной дайджест</h1>
+    <div class="meta">
+      <b>Период:</b> 01.12.2026 – 02.12.2026 &nbsp;·&nbsp;
+      <b>Регионы:</b> Мир, Россия, Крым &nbsp;·&nbsp;
+      <b>Отрасли:</b> все 10 &nbsp;·&nbsp;
+      <b>Лимит:</b> 5 на регион<br>
+      <b>Дата генерации:</b> 02.12.2026
+    </div>
+    <div class="defaults-note">
+      ⚙️ Параметры не были заданы в запросе — применены значения по умолчанию: последние 1–2 дня, все три региона, все отрасли, максимум 5 новостей на регион.
+    </div>
+  </header>
+
+  <div class="filter-panel">
+    <div class="filter-row">
+      <span class="label">Регион:</span>
+      <button type="button" class="chip active" data-region-filter="all">Все</button>
+      <button type="button" class="chip" data-region-filter="world">🌍 Мир</button>
+      <button type="button" class="chip" data-region-filter="russia">🇷🇺 Россия</button>
+      <button type="button" class="chip" data-region-filter="crimea">🏝 Крым</button>
+    </div>
+    <div class="filter-row">
+      <span class="label">Отрасль:</span>
+      <button type="button" class="chip active" data-filter="all">Все</button>
+      <button type="button" class="chip" data-filter="politics">Политика</button>
+      <button type="button" class="chip" data-filter="economy">Экономика</button>
+      <button type="button" class="chip" data-filter="medicine">Медицина</button>
+      <button type="button" class="chip" data-filter="sport">Спорт</button>
+      <button type="button" class="chip" data-filter="culture">Культура</button>
+      <button type="button" class="chip" data-filter="tech">Технологии</button>
+      <button type="button" class="chip" data-filter="incidents">Происшествия</button>
+      <button type="button" class="chip" data-filter="security">Безопасность</button>
+      <button type="button" class="chip" data-filter="infrastructure">Инфраструктура</button>
+      <button type="button" class="chip" data-filter="society">Общество</button>
+    </div>
+    <div class="filter-row">
+      <button type="button" class="chip jump-btn" id="jump-summary">📌 Итоги периода</button>
+    </div>
   </div>
-</div>
 
-<div class="filters">
-  <div class="filter-row">
-    <span class="filter-label">Регион:</span>
-    <button type="button" class="chip active" data-region-filter="all">Все</button>
-    <button type="button" class="chip" data-region-filter="world">Мир</button>
-    <button type="button" class="chip" data-region-filter="russia">Россия</button>
-    <button type="button" class="chip" data-region-filter="crimea">Крым</button>
-    <span class="hint">(мультивыбор)</span>
+  <div id="cards-root"></div>
+
+  <div class="empty-state" id="empty-state" style="display:none;">
+    По выбранным фильтрам новостей не найдено. Попробуйте расширить выбор.
   </div>
-  <div class="filter-row">
-    <span class="filter-label">Отрасль:</span>
-    <button type="button" class="chip active" data-filter="all">Все</button>
-    <button type="button" class="chip" data-filter="politics">Политика</button>
-    <button type="button" class="chip" data-filter="economy">Экономика</button>
-    <button type="button" class="chip" data-filter="medicine">Медицина</button>
-    <button type="button" class="chip" data-filter="sport">Спорт</button>
-    <button type="button" class="chip" data-filter="culture">Культура</button>
-    <button type="button" class="chip" data-filter="tech">Технологии</button>
-    <button type="button" class="chip" data-filter="incidents">Происшествия</button>
-    <button type="button" class="chip" data-filter="security">Безопасность</button>
-    <button type="button" class="chip" data-filter="infrastructure">Инфраструктура</button>
-    <button type="button" class="chip" data-filter="society">Общество</button>
-    <span class="hint">(мультивыбор)</span>
-  </div>
+
+  <section class="summary-box" id="summary-box">
+    <h2>📌 Итоги периода (01–02.12.2026)</h2>
+    <ol>
+      <li><b>Безопасность — главная тема всех трёх регионов.</b> Атаки БПЛА на Крым и на пассажирский автобус Москва–Симферополь, разрушение моста через Днепр в Черкассах задают повестку суток.</li>
+      <li><b>Редкие экономические плюсы.</b> Китай продлил безвиз для россиян до конца 2028, Минтранс возобновил рейсы Москва–Джидда, вернулись льготные автокредиты — декабрь начинается с облегчённых правил для кошелька.</li>
+      <li><b>Политические перестановки в мире.</b> Второй срок Шумера в Сенате США, формирование нового правительства в Израиле, приход Фейхоо в Испанию и смерть Уоррена Баффета — день плотный на смены фигур.</li>
+      <li><b>Инфраструктура Крыма определяет повседневность.</b> Ограничения подачи электричества, штормовой ветер и закрытая автомобильная часть моста продолжают напрямую влиять на жизнь полуострова.</li>
+      <li><b>Техсектор держится уверенно.</b> Nvidia подтвердила планы роста после возвращения Дженсена Хуанга — сигнал стабильности на фоне общей турбулентности.</li>
+    </ol>
+  </section>
+
+  <footer>Дайджест сформирован автоматически · источники: профиль.ru, iz.ru, interfax.ru, РИА Новости Крым, crimea-news.com, mail.ru, echofm.online, eadaily.com</footer>
 </div>
-
-<!-- ===== МИР ===== -->
-<h2 class="region" data-region-header="world">🌍 Мир</h2>
-
-<div class="card" data-region="world" data-industry="politics">
-  <div class="card-title">Министры иностранных дел G20 завершили встречу в Атланте без консенсуса</div>
-  <div class="card-meta">01.11.2026 · ANI / Anadolu</div>
-  <div class="badges">
-    <span class="badge neutral">нейтрально</span>
-    <span class="badge industry">Политика</span>
-  </div>
-  <div class="summary-box">Двухдневная встреча глав МИД G20 в Атланте завершилась без единого решения по ключевым вопросам глобальной безопасности.</div>
-  <details>
-    <summary>Подробнее</summary>
-    <p>Встреча министров иностранных дел стран G20 прошла в Атланте (штат Джорджия) 30–31 октября и была подведена к итогу 1 ноября. Госсекретарь США Марко Рубио подчеркнул важность свободы судоходства, осудив атаки на коммерческие суда со стороны Ирана и хуситов. Индийский министр С. Джейшанкар призвал к дипломатии и укреплению цепочек поставок. Консенсус по ряду вопросов не достигнут, что отражает раскол между участниками по энергетической безопасности и геополитическим рискам.</p>
-  </details>
-  <div class="comment">G20 собрался, поговорил «искренне» — и разошёлся так же, как пришёл. Классический дипломатический тост: «за здоровье отношений», которые никто не собирается укреплять.</div>
-</div>
-
-<div class="card" data-region="world" data-industry="society">
-  <div class="card-title">В Европе массовые протесты переросли в столкновения и погромы</div>
-  <div class="card-meta">01.11.2026 · Euronews / Первый канал</div>
-  <div class="badges">
-    <span class="badge bad">негативно</span>
-    <span class="badge industry">Общество</span>
-  </div>
-  <div class="summary-box">Во Франции, Германии и Швейцарии акции протеста против роста цен и политики правительств переросли в столкновения с полицией.</div>
-  <details>
-    <summary>Подробнее</summary>
-    <p>В нескольких европейских странах мирные протесты против роста стоимости жизни и политики властей переросли в столкновения с силовиками. Во Франции зафиксированы Nationwide clashes, в Цюрихе (Швейцария) произошли беспорядки, в Португалии полиция разобрала протестные лагеря в Лиссабоне и Порту, задержав 13 человек. Протесты стали частью общеевропейской волны недовольства экономическим положением.</p>
-  </details>
-  <div class="comment">«Мирный протест» — это когда ещё нет ни одного разбитого витринного стекла. После первого — уже «столкновения с элементами насилия».</div>
-</div>
-
-<div class="card" data-region="world" data-industry="incidents">
-  <div class="card-title">В Флориде разбился бизнес-джет Learjet 60, девять погибших</div>
-  <div class="card-meta">01.11.2026 · News as Facts</div>
-  <div class="badges">
-    <span class="badge bad">негативно</span>
-    <span class="badge industry">Происшествия</span>
-  </div>
-  <div class="summary-box">Бизнес-джет Learjet 60, летевший на Багамы, разбился в Гринэйкрсе (Флорида). Погибли все девять человек на борту.</div>
-  <details>
-    <summary>Подробнее</summary>
-    <p>В воскресенье, 1 ноября, бизнес-джет Learjet 60 потерпел крушение в районе Гринэйкрс, штат Флорида. На борту находились девять человек, все они погибли. Самолёт выполнял рейс на Багамские острова. Причины аварии устанавливаются. Это одно из наиболее тяжёлых авиационных происшествий в США за последнее время.</p>
-  </details>
-  <div class="comment">Девять жизней оборвались на подлёте к пляжному курорту. Жаль, что «деловой класс» не предусмотрел парашюты для пассажиров.</div>
-</div>
-
-<div class="card" data-region="world" data-industry="security">
-  <div class="card-title">В Газе израильские удары унесли жизни пятерых полицейских и троих гражданских</div>
-  <div class="card-meta">01.11.2026 · News as Facts / Daily Digest</div>
-  <div class="badges">
-    <span class="badge bad">негативно</span>
-    <span class="badge industry">Безопасность</span>
-  </div>
-  <div class="summary-box">Израильский авиаудар по аль-Маваси (Рафах) убил пятерых гражданских полицейских; в Газе ещё трое погибли, включая четырёхлетнего ребёнка.</div>
-  <details>
-    <summary>Подробнее</summary>
-    <p>По данным на 1 ноября, израильский авиаудар по району аль-Маваси в Рафахе унёс жизни пяти гражданских полицейских. В другом ударе по зданию в Газе погибли трое гражданских, среди них — четырёхлетний ребёнок. Медики сообщают о восьми погибших в результате израильских ударов за сутки. Обстановка в секторе остаётся крайне напряжённой.</p>
-  </details>
-  <div class="comment">Каждый такой день в сводках — ещё одна страница, которую невозможно перечитать без боли. Надеюсь, статистика когда-нибудь станет историей, а не новостью.</div>
-</div>
-
-<div class="card" data-region="world" data-industry="tech">
-  <div class="card-title">FBI: КНДР организовала кражу $6 млрд криптовалюты с биржи Binance</div>
-  <div class="card-meta">01.11.2026 · News as Facts</div>
-  <div class="badges">
-    <span class="badge bad">негативно</span>
-    <span class="badge industry">Технологии</span>
-  </div>
-  <div class="summary-box">По данным FBI, северокорейская группировка Lazarus Group через хакерскую атаку похитила более $6 млрд криптовалюты с биржи Binance.</div>
-  <details>
-    <summary>Подробнее</summary>
-    <p>Федеральное бюро расследований США сообщило, что Северная Корея через кибергруппировку Lazarus Group организовала взлом криптобиржи Binance, в результате которого было похищено более 6 миллиардов долларов в криптовалюте. Это один из крупнейших киберпреступлений в истории индустрии. Расследование продолжается.</p>
-  </details>
-  <div class="comment">$6 млрд «в карман» Северной Кореи — сумма, которая позволяет купить небольшой флот подлодок или, по крайней мере, очень много риса. Крипто-мир снова напоминает: «not your keys — not your coins».</div>
-</div>
-
-<!-- ===== РОССИЯ ===== -->
-<h2 class="region" data-region-header="russia">🇷🇺 Россия</h2>
-
-<div class="card" data-region="russia" data-industry="sport">
-  <div class="card-title">«Спартак» разгромил «Локомотив» в чемпионате России по футболу</div>
-  <div class="card-meta">01.11.2026 · Интерфакс / Чемпионат</div>
-  <div class="badges">
-    <span class="badge good">позитивно</span>
-    <span class="badge industry">Спорт</span>
-  </div>
-  <div class="summary-box">В матче РПЛ «Спартак» одержал убедительную победу над «Локомотивом».</div>
-  <details>
-    <summary>Подробнее</summary>
-    <p>В воскресенье, 1 ноября, в рамках чемпионата России по футболу состоялся матч «Локомотив» — «Спартак». Московский «Спартак» одержал разгромную победу, закрепившись в верхней части турнирной таблицы. Матч стал одним из главных спортивных событий дня в стране. Также в этот день прошли игры с участием ЦСКА и других команд.</p>
-  </details>
-  <div class="comment">«Разгромил» — слово, которое болельщики «Локомотива» слышат слишком часто. Зато спартаковцы могут спокойно идти на обед после такого вечера.</div>
-</div>
-
-<div class="card" data-region="russia" data-industry="security">
-  <div class="card-title">Минобороны: за сутки уничтожены 47 беспилотников ВСУ</div>
-  <div class="card-meta">01.11.2026 · Интерфакс</div>
-  <div class="badges">
-    <span class="badge neutral">нейтрально</span>
-    <span class="badge industry">Безопасность</span>
-  </div>
-  <div class="summary-box">Силы ПВО с утра воскресенья перехватили и уничтожили 47 украинских беспилотников.</div>
-  <details>
-    <summary>Подробнее</summary>
-    <p>Минобороны РФ сообщило, что с начала суток 1 ноября силы противовоздушной обороны перехватили и уничтожили 47 беспилотных летательных аппаратов ВСУ. Данные приведены в ежедневном официальном сообщении ведомства. Подробности о конкретных регионах и последствиях уточняются.</p>
-  </details>
-  <div class="comment">47 за сутки — цифра, которая стала почти рутинной. Рутинность таких новостей и есть главная беда.</div>
-</div>
-
-<div class="card" data-region="russia" data-industry="politics">
-  <div class="card-title">В Москве прошёл VIII саммит Форума стран — экспортеров газа и саммит Россия–Африка</div>
-  <div class="card-meta">01.11.2026 · Первый канал</div>
-  <div class="badges">
-    <span class="badge neutral">нейтрально</span>
-    <span class="badge industry">Политика</span>
-  </div>
-  <div class="summary-box">В столице состоялись два крупных международных форума: саммит ГСЭГ и саммит Россия–Африка.</div>
-  <details>
-    <summary>Подробнее</summary>
-    <p>В Москве 1 ноября прошёл восьмой саммит Форума стран — экспортеров газа (ГСЭГ), а также саммит Россия–Африка. На мероприятиях обсуждались вопросы энергетического сотрудничества, торговли и стратегических партнёрств. В работе приняли участие главы делегаций из десятков стран. Темы газовой инфраструктуры и расширения африканского направления стали центральными.</p>
-  </details>
-  <div class="comment">Два саммита в один день — Москва снова доказывает, что умеет проводить совещания параллельно. Главное, чтобы протоколы не перепутали.</div>
-</div>
-
-<div class="card" data-region="russia" data-industry="incidents">
-  <div class="card-title">В Уфе шесть человек пострадали при столкновении двух автобусов</div>
-  <div class="card-meta">01.11.2026 · Интерфакс</div>
-  <div class="badges">
-    <span class="badge bad">негативно</span>
-    <span class="badge industry">Происшествия</span>
-  </div>
-  <div class="summary-box">В результате столкновения двух автобусов в Уфе пострадали шесть человек.</div>
-  <details>
-    <summary>Подробнее</summary>
-    <p>В воскресенье, 1 ноября, в Уфе произошло столкновение двух автобусов. Шесть человек получили различные травмы и были доставлены в медицинские учреждения. Обстоятельства аварии выясняются. Экстренные службы работали на месте происшествия.</p>
-  </details>
-  <div class="comment">Автобусы — транспорт, который должен быть предсказуемым. Когда они сталкиваются, предсказуемость заканчивается. Надеюсь, все пострадавшие быстро поправятся.</div>
-</div>
-
-<div class="card" data-region="russia" data-industry="infrastructure">
-  <div class="card-title">Несколько городов ДНР частично обесточены из-за аварии</div>
-  <div class="card-meta">01.11.2026 · Интерфакс</div>
-  <div class="badges">
-    <span class="badge bad">негативно</span>
-    <span class="badge industry">Инфраструктура</span>
-  </div>
-  <div class="summary-box">В результате аварии на энергообъектах несколько городов Донецкой Народной Республики остались без электричества.</div>
-  <details>
-    <summary>Подробнее</summary>
-    <p>В воскресенье, 1 ноября, в нескольких городах ДНР из-за аварии на энергетической инфраструктуре было нарушено электроснабжение. Местные власти сообщили о частичном отключении света. Электрощитовики работают над восстановлением подачи. Причина аварии уточняется.</p>
-  </details>
-  <div class="comment">Опять свет «на паузе». Электричество — вещь, которую замечаешь только тогда, когда его нет. Надеемся, ремонтники быстрее, чем темнота.</div>
-</div>
-
-<!-- ===== КРЫМ ===== -->
-<h2 class="region" data-region-header="crimea">🏝 Крым</h2>
-
-<div class="card" data-region="crimea" data-industry="security">
-  <div class="card-title">Спокойная ночь в Крыму: угрозу БПЛА не объявляли</div>
-  <div class="card-meta">01.11.2026 · РИА Новости Крым</div>
-  <div class="badges">
-    <span class="badge good">позитивно</span>
-    <span class="badge industry">Безопасность</span>
-  </div>
-  <div class="summary-box">Ночь на 1 ноября в Крыму и Севастополе прошла спокойно, воздушную тревогу не объявляли.</div>
-  <details>
-    <summary>Подробнее</summary>
-    <p>В ночь на воскресенье, 1 ноября, на территории Крыма и в Севастополе беспилотную опасность и воздушную тревогу не объявляли. Крымский мост работал в штатном режиме, очереди перед досмотровыми комплексами отсутствовали. По данным Минобороны, за ночь ПВО перехватила 235 украинских БПЛА над регионами России в целом.</p>
-  </details>
-  <div class="comment">Спокойная ночь — новость, которую хочется читать чаще. Как тишина в наушниках: непривычно, но приятно.</div>
-</div>
-
-<div class="card" data-region="crimea" data-industry="infrastructure">
-  <div class="card-title">В Крыму продолжают действовать ограничения электроснабжения</div>
-  <div class="card-meta">01.11.2026 · РИА Новости Крым / АиФ Крым</div>
-  <div class="badges">
-    <span class="badge bad">негативно</span>
-    <span class="badge industry">Инфраструктура</span>
-  </div>
-  <div class="summary-box">На полуострове сохраняется режим ограничения потребления электроэнергии из-за дефицита мощности магистральных сетей.</div>
-  <details>
-    <summary>Подробнее</summary>
-    <p>На всей территории Республики Крым продолжает действовать режим ограничения потребления электроэнергии. Недостаточный объём электричества, поступающего на полуостров по магистральным сетям, исключает возможность применения штатной схемы электроснабжения. Ограничения действуют уже несколько недель.</p>
-  </details>
-  <div class="comment">Электричество в Крыму живёт по своему расписанию — и это расписание не опубликовано. Жители давно научились планировать день вокруг розетки.</div>
-</div>
-
-<div class="card" data-region="crimea" data-industry="economy">
-  <div class="card-title">Топливо на АЗС Крыма отпускают по графику</div>
-  <div class="card-meta">01.11.2026 · АиФ Крым</div>
-  <div class="badges">
-    <span class="badge bad">негативно</span>
-    <span class="badge industry">Экономика</span>
-  </div>
-  <div class="summary-box">Из-за перебоев с поставками бензин на заправочных станциях Крыма продаётся по ограниченному графику.</div>
-  <details>
-    <summary>Подробнее</summary>
-    <p>На заправочных станциях Крыма топливо отпускается по графику в связи с перебоями в логистике поставок. Водителям рекомендуется планировать заправки заранее. Ситуация с топливом остаётся одной из заметных проблем полуострова на фоне ограничений энергоснабжения.</p>
-  </details>
-  <div class="comment">Заправка по графику — как хлебная очередь, только вместо хлеба — бензин. Планирование поездки теперь начинается не с навигатора, а с расписания АЗС.</div>
-</div>
-
-<div class="card" data-region="crimea" data-industry="infrastructure">
-  <div class="card-title">Поезда «Таврия» следуют до Керчи с пересадкой до 9 ноября</div>
-  <div class="card-meta">01.11.2026 · АиФ Крым</div>
-  <div class="badges">
-    <span class="badge neutral">нейтрально</span>
-    <span class="badge industry">Инфраструктура</span>
-  </div>
-  <div class="summary-box">До 9 ноября включительно поезда направления «Таврия» курсируют до Керчи с пересадкой.</div>
-  <details>
-    <summary>Подробнее</summary>
-    <p>До 9 ноября 2026 года включительно поезда крымского направления «Таврия» будут следовать до станции Керчь с пересадкой на другие составы. Изменения связаны с текущими условиями эксплуатации железнодорожной инфраструктуры. Пассажирам рекомендуется учитывать пересадку при планировании поездок.</p>
-  </details>
-  <div class="comment">Пересадка — это когда поезд говорит: «Я довезу тебя сюда, дальше сам разбирайся». До 9 ноября, судя по всему, придётся привыкать.</div>
-</div>
-
-<div class="card" data-region="crimea" data-industry="society">
-  <div class="card-title">Первый день ноября в Крыму: тепло, дожди и туман</div>
-  <div class="card-meta">01.11.2026 · РИА Новости Крым</div>
-  <div class="badges">
-    <span class="badge neutral">нейтрально</span>
-    <span class="badge industry">Общество</span>
-  </div>
-  <div class="summary-box">В Крыму 1 ноября сохранится тёплая осенняя погода: днём до +17°, местами дожди и туман.</div>
-  <details>
-    <summary>Подробнее</summary>
-    <p>По прогнозу республиканского гидрометцентра, 1 ноября в Крыму погоду определяет область пониженного давления. Местами небольшие дожди, в отдельных районах туман. В Симферополе днём +14…+16°, в Севастополе переменная облачность. Ветер северо-восточный 6–11 м/с, местами до 14 м/с. Один из последних тёплых дней осени на полуострове.</p>
-  </details>
-  <div class="comment">+17° в ноябре — Крым всё ещё играет в лето, хотя календарь уже сказал «хватит». Успейте насладиться, пока зима не напомнила о себе.</div>
-</div>
-
-<div class="empty" id="empty-state">По выбранным фильтрам новостей не найдено. Попробуйте изменить регион или отрасль.</div>
-
-<!-- ===== ИТОГИ ПЕРИОДА ===== -->
-<div class="conclusions" id="conclusions">
-  <h2>📋 Итоги периода (1 ноября 2026)</h2>
-  <ol>
-    <li><strong>Геополитика без прорывов.</strong> Встреча G20 в Атланте завершилась без консенсуса по безопасности, а европейские протесты показали нарастающее социальное напряжение. Дипломатия и общественные настроения движутся в разных направлениях.</li>
-    <li><strong>Киберугрозы масштабируются.</strong> Кража $6 млрд с Binance, приписываемая КНДР, — новый антирекорд для криптоиндустрии. Государственные акторы становятся главным риском для цифровых финансов.</li>
-    <li><strong>Крым живёт в режиме ограничений.</strong> Спокойная ночь — редкость, но электроснабжение, топливо и транспорт продолжают работать в усечённом режиме. Повседневная жизнь полуострова адаптируется к дефицитам.</li>
-    <li><strong>Россия: спорт и форумы.</strong> На фоне военных сообщений выделяются позитивные события: победа «Спартака» и проведение двух международных саммитов в Москве. Страна пытается балансировать между повестками.</li>
-    <li><strong>Авиация и транспорт: точки уязвимости.</strong> Крушение Learjet в Флориде (9 погибших) и авария в Уфе напоминают, что даже в «спокойные» дни риски остаются. Инфраструктурные сбои в ДНР и Крыму добавляют системную хрупкость.</li>
-  </ol>
-</div>
-
-<button type="button" class="btn-top" id="btn-top">⬆ Наверх</button>
-
-</div><!-- /.wrap -->
 
 <script>
-(function() {
-  // Multi-select state
-  var state = {
-    regions: new Set(),   // empty = all
-    industries: new Set() // empty = all
-  };
+(function(){
+  var NEWS = [
+    // ===== МИР =====
+    {region:"world", industry:"politics", title:"Чак Шумер переизбран лидером демократов в Сенате США", date:"2026-12-01", source:"France 24 / Профиль", tone:"neutral",
+     short:"Ветеран сенатор Чак Шумер 1 декабря одержал победу на партийных выборах и получил второй срок на посту лидера Демократической партии.",
+     long:"Шумер уверенно победил левого кандидата Криса Ван Холлена и пообещал противостоять президенту Дональду Трампу в течение последних двух лет его пребывания в должности. Его переизбрание закрепляет статус-кво внутри партии накануне решающего этапа президентского срока.",
+     comment:"Второй срок на посту лидера — как продлённая подписка: пользователь остался, контент тот же, только обещание «противостоять» звучит всё громче."},
+    {region:"world", industry:"politics", title:"Фейхоо лидирует на выборах в Испании, Санчес уходит в отставку", date:"2026-12-01", source:"The Guardian / Mail", tone:"neutral",
+     short:"Консервативная Народная партия Альберто Нуньеса Фейхоо заняла первое место на внеочередных выборах, король Испании отправил правительство Санчеса в отставку.",
+     long:"Хотя абсолютного большинства у Фейхоо нет и для формирования кабинета понадобится поддержка крайне правой партии Vox, он поклялся управлять страной в интересах всех испанцев и искоренить «коррупцию, ложь и некомпетентность». В предвыборной речи демонстративно не назвал потенциальных партнёров по коалиции.",
+     comment:"Обещать искоренить «ложь» — смелая стратегия для политика, примерно как пообещать никогда не опаздывать на работу."},
+    {region:"world", industry:"economy", title:"Умер Уоррен Баффетт", date:"2026-12-02", source:"CNBC / Mail", tone:"bad",
+     short:"Американский инвестор и миллиардер Уоррен Баффетт умер в возрасте 86 лет, сообщил телеканал CNBC.",
+     long:"Баффетт, глава Berkshire Hathaway и один из самых влиятельных финансистов XX–XXI веков, известен консервативным подходом к инвестициям и серией публичных писем акционерам. Его уход знаменует конец целой эпохи в мировой финансовой мысли.",
+     comment:"Легенда, чьи советы по инвестициям читали даже те, кто был уверен, что не умеет считать деньги, ушла из жизни. Рынок потерял ориентир, а мир — целую эпоху."},
+    {region:"world", industry:"tech", title:"Nvidia: планы роста «полностью остаются в силе»", date:"2026-12-02", source:"Fox Business / Профиль", tone:"good",
+     short:"Финансовый директор Nvidia Колетт Кресс заявила, что планы роста компании неизменны после потрясений вокруг отставки и возвращения Дженсена Хуанга.",
+     long:"Кресс, исполнявшая обязанности гендиректора до возвращения Хуанга, выступила на конференции UBS Global Technology and AI Conference. Её слова направлены на стабилизацию настроений инвесторов после недавней кадровой турбулентности в компании.",
+     comment:"«Планы роста полностью в силе» — любимая фраза любого стартапа перед инвесторами. Разница лишь в том, что у Nvidia её можно проверить котировками."},
+    {region:"world", industry:"security", title:"Иран развернул войска у Ормузского пролива", date:"2026-12-02", source:"Профиль", tone:"bad",
+     short:"По сообщениям зарубежных СМИ, Иран сосредоточил силы у Ормузского пролива с целью прорыва американской блокады.",
+     long:"Ормузский пролив — одно из главных морских горлышек мировой торговли нефтью, поэтому любые военные манёвры в этой зоне повышают напряжённость на энергорынках. Эскалация вокруг пролива может повлиять на цены на сырьё и логистику в регионе.",
+     comment:"Прорыв блокады у самого узкого морского горлышка планеты — это как спор за последний выход из супермаркета, только ставки измеряются нефтью."},
 
-  var cards = document.querySelectorAll('.card');
-  var headers = document.querySelectorAll('h2.region[data-region-header]');
-  var emptyEl = document.getElementById('empty-state');
+    // ===== РОССИЯ =====
+    {region:"russia", industry:"incidents", title:"Атака БПЛА на автобус Москва–Симферополь: три погибших", date:"2026-12-02", source:"РИА / ЭХО", tone:"bad",
+     short:"При ударе беспилотника по пассажирскому автобусу Москва–Симферополь погибли три человека, включая 16-летнюю девочку, ещё трое пострадали.",
+     long:"Атака произошла в районе Акимовки в Запорожской области, сообщил назначенный Россией глава региона Евгений Балицкий. Следственный комитет возбудил уголовные дела по фактам террористических актов. Атаки на гражданский транспорт относятся к числу наиболее тяжких форм насилия.",
+     comment:"Атака на пассажирский транспорт — одна из самых тяжёлых форм насилия. Три жизни оборваны, включая подростка. Горечь здесь не требует иронии — она говорит сама за себя."},
+    {region:"russia", industry:"politics", title:"Путин выступил на форуме «Россия зовёт!»", date:"2026-12-01", source:"Профиль / Moscow Times", tone:"neutral",
+     short:"Президент Владимир Путин выступил на пленарной сессии инвестиционного форума «Россия зовёт!», заявив о сбалансированном развитии экономики в условиях санкций.",
+     long:"Выступление главы государства стало центральным событием форума. Параллельно в Москве ожидался визит премьер-министра Армении Никола Пашиняна и его переговоры с Путиным. Темы обсуждения включали инвестиции, промышленность и внешнеэкономические связи.",
+     comment:"Инвестиционный форум под названием «Россия зовёт!» звучит как пригласительный билет, который гости рассматривают через лупу и калькулятор."},
+    {region:"russia", industry:"economy", title:"Китай продлил безвизовый режим для россиян до конца 2028 года", date:"2026-12-01", source:"Mail / Профиль", tone:"good",
+     short:"Китай продлил срок действия безвизового режима для граждан России до 31 декабря 2028 года.",
+     long:"Решение упрощает поездки россиян в КНР и должно стимулировать взаимный туризм и деловые контакты. Безвизовый режим уже действовал ранее, а его продление фиксирует курс на устойчивое развитие двусторонних связей.",
+     comment:"Без визы до 2028 года — теперь можно спонтанно улететь в Пекин так же легко, как раньше в соседний город. Главное — не забыть загранпаспорт."},
+    {region:"russia", industry:"society", title:"С 1 декабря вступили в силу новые правила для россиян", date:"2026-12-01", source:"RTVI / Известия", tone:"neutral",
+     short:"С 1 декабря возобновились программы льготного автокредитования и лизинга, введён технологический сбор на электронику, расширена обязательная маркировка товаров.",
+     long:"Также заработал государственный ресурс «Цифровой профиль иностранного гражданина», а маркировка охватила муку, крупу и смеси для теста. В декабре ожидается ряд выплат и изменения в налоговом регулировании, которые затронут широкие слои населения.",
+     comment:"Льготные кредиты на авто вернулись, а техсбор на электронику пришёл вместе с зимней распродажей. Декабрь снова стал месяцем сюрпризов для кошелька."},
+    {region:"russia", industry:"infrastructure", title:"Возобновлены прямые авиарейсы Москва–Джидда", date:"2026-12-02", source:"EADaily / Минтранс", tone:"good",
+     short:"Прямое авиасообщение между Москвой и саудовской Джиддой возобновилось с 1 декабря, объявил Минтранс.",
+     long:"Возвращение прямого рейса сокращает время в пути для пассажиров, направляющихся в Саудовскую Аравию, и снимает необходимость в пересадке. Маршрут имеет значение как для туризма, так и для деловых поездок.",
+     comment:"Прямые рейсы в Джидду снова в расписании — пассажиры могут выдохнуть: между Москвой и Саудовской Аравией больше нет обязательной пересадки."},
 
-  function applyFilters() {
-    var visibleCount = 0;
-    var regionVisible = { world: false, russia: false, crimea: false };
+    // ===== КРЫМ =====
+    {region:"crimea", industry:"security", title:"Ночью над Крымом объявляли беспилотную опасность", date:"2026-12-02", source:"РИА Новости Крым", tone:"bad",
+     short:"В ночь на 2 декабря в Крыму несколько часов сохранялась угроза атаки украинских беспилотников, в Севастополе ночь прошла спокойно.",
+     long:"Беспилотная опасность была объявлена в 3:34, угроза сохранялась до утра среды. Глав управление МЧС призвало жителей восточных районов быть особенно внимательными. Автомобильная часть Крымского моста остаётся закрыта, движение идёт по сухопутному коридору.",
+     comment:"Ночная тревога стала привычным фоном первого дня зимы. Жители уже знают, что делать, когда звучит сирена, — и это само по себе говорит о многом."},
+    {region:"crimea", industry:"infrastructure", title:"В Крыму ограничили подачу электроэнергии: свет отключают от 3 до 9 часов", date:"2026-12-02", source:"Крымэнерго / РИА Новости Крым", tone:"bad",
+     short:"По команде федерального Системного оператора в Крыму введены ограничения режима потребления электроэнергии, свет отключается от 3 до 9 часов.",
+     long:"Частично обесточены Сакский, Красногвардейский, Нижнегорский, Раздольненский, Бахчисарайский и Белогорский районы, а также Армянск. В Севастополе действует график подачи «2 через 6». Ограничения вводятся во второй день подряд.",
+     comment:"Отключения света по графику превращаются в новый вид бытового спорта: успеть зарядить телефон и поставить чайник, пока горит розетка."},
+    {region:"crimea", industry:"infrastructure", title:"В Крыму действует штормовое предупреждение", date:"2026-12-02", source:"МЧС / РИА Новости Крым", tone:"bad",
+     short:"Днём 2 декабря в Крыму сохранится сильный северо-восточный ветер 17–22 м/с, МЧС выпустило экстренное предупреждение.",
+     long:"Рекомендовано исключить выход в горно-лесную местность, держаться подальше от рекламных щитов, деревьев и линий электропередач, водителелям соблюдать скоростной режим. Из-за непогоды на трассе Симферополь–Алушта–Ялта упало дерево, движение частично ограничено.",
+     comment:"Ветер до 22 м/с и упавшие деревья на трассах — зима официально напомнила, что полуостров нужно беречь, а не просто осваивать."},
+    {region:"crimea", industry:"society", title:"В Крыму в следующем году планируют провести 1,6 тысячи процедур ЭКО", date:"2026-12-02", source:"РИА Новости Крым", tone:"good",
+     short:"Власти Крыма заявили о планах провести около 1,6 тысячи процедур экстракорпорального оплодотворения в следующем году.",
+     long:"Расширение программы вспомогательных репродуктивных технологий направлено на поддержку семей, сталкивающихся с проблемой бесплодия. Рост числа процедур отражает увеличение доступности медпомощи в регионе.",
+     comment:"1,6 тысячи процедур ЭКО — цифра, за которой стоят сотни будущих семей. Редкий случай, когда план звучит как добрая весть."},
+    {region:"crimea", industry:"culture", title:"В Симферополе открыли мемориальную доску учёному Алексею Скоблину", date:"2026-12-01", source:"C-inform", tone:"good",
+     short:"В Симферополе установлена мемориальная доска, посвящённая учёному Алексею Скоблину.",
+     long:"Открытие памятного знака — знак признания вклада исследователя в науку и развитие региона. Такие доски становятся частью городской среды и помогают сохранить память о значимых личностях.",
+     comment:"Мемориальная доска учёному в центре города — маленький, но важный жест: память о людях науки заслуживает своего места на фасаде."}
+  ];
 
-    cards.forEach(function(card) {
-      var r = card.getAttribute('data-region');
-      var i = card.getAttribute('data-industry');
-      var showR = state.regions.size === 0 || state.regions.has(r);
-      var showI = state.industries.size === 0 || state.industries.has(i);
-      if (showR && showI) {
-        card.classList.remove('hidden');
-        visibleCount++;
-        regionVisible[r] = true;
-      } else {
-        card.classList.add('hidden');
-      }
+  var INDUSTRY_RU = {politics:"Политика", economy:"Экономика", medicine:"Медицина", sport:"Спорт", culture:"Культура", tech:"Технологии", incidents:"Происшествия", security:"Безопасность", infrastructure:"Инфраструктура", society:"Общество"};
+  var TONE_RU = {good:"Позитив", bad:"Негатив", neutral:"Нейтрально"};
+  var REGION_ORDER = ["world","russia","crimea"];
+  var REGION_TITLE = {world:"🌍 Мир", russia:"🇷🇺 Россия", crimea:"🏝 Крым"};
+
+  var state = { region:"all", industry:"all" };
+
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+  function render(){
+    var root = document.getElementById("cards-root");
+    root.innerHTML = "";
+    REGION_ORDER.forEach(function(region){
+      var items = NEWS.filter(function(n){return n.region===region;})
+        .sort(function(a,b){ return a.date<b.date?1:(a.date>b.date?-1:0); });
+      if(!items.length) return;
+      var h2 = document.createElement("h2");
+      h2.className="region";
+      h2.setAttribute("data-region-header", region);
+      h2.textContent = REGION_TITLE[region];
+      root.appendChild(h2);
+      items.forEach(function(n){
+        var c = document.createElement("article");
+        c.className="card";
+        c.setAttribute("data-region", n.region);
+        c.setAttribute("data-industry", n.industry);
+        c.innerHTML =
+          '<h3>'+esc(n.title)+'</h3>'+
+          '<div class="badges">'+
+            '<span class="badge tone-'+n.tone+'">'+TONE_RU[n.tone]+'</span>'+
+            '<span class="badge industry">'+INDUSTRY_RU[n.industry]+'</span>'+
+          '</div>'+
+          '<div class="src">📅 '+esc(n.date)+' · '+esc(n.source)+'</div>'+
+          '<div class="block-label">Суть</div>'+
+          '<p class="summary-short">'+esc(n.short)+'</p>'+
+          '<details class="more"><summary>Подробнее ▾</summary><p class="summary-long">'+esc(n.long)+'</p></details>'+
+          '<div class="comment">'+esc(n.comment)+'</div>';
+        root.appendChild(c);
+      });
     });
-
-    headers.forEach(function(h) {
-      var key = h.getAttribute('data-region-header');
-      h.style.display = regionVisible[key] ? '' : 'none';
-    });
-
-    emptyEl.style.display = visibleCount === 0 ? 'block' : 'none';
   }
 
-  function handleToggle(btn, set, allBtn) {
-    var val = btn.dataset.regionFilter || btn.dataset.filter;
-    if (val === 'all') {
-      set.clear();
-      // Deactivate all chips in this row
-      var selector = btn.dataset.regionFilter !== undefined ? '[data-region-filter]' : '[data-filter]';
-      document.querySelectorAll(selector).forEach(function(b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-    } else {
-      allBtn.classList.remove('active');
-      if (set.has(val)) {
-        set.delete(val);
-        btn.classList.remove('active');
-      } else {
-        set.add(val);
-        btn.classList.add('active');
-      }
-      // If nothing selected, activate "all"
-      if (set.size === 0) {
-        allBtn.classList.add('active');
-      }
-    }
-    applyFilters();
+  function applyFilter(){
+    var visible = 0;
+    document.querySelectorAll(".card").forEach(function(card){
+      var okRegion = state.region==="all" || card.getAttribute("data-region")===state.region;
+      var okIndustry = state.industry==="all" || card.getAttribute("data-industry")===state.industry;
+      var show = okRegion && okIndustry;
+      card.style.display = show ? "" : "none";
+      if(show) visible++;
+    });
+    // скрываем заголовки регионов без видимых карточек
+    REGION_ORDER.forEach(function(region){
+      var header = document.querySelector('[data-region-header="'+region+'"]');
+      if(!header) return;
+      var hasVisible = Array.prototype.some.call(
+        document.querySelectorAll('.card[data-region="'+region+'"]'),
+        function(c){return c.style.display!=="none";}
+      );
+      header.style.display = hasVisible ? "" : "none";
+    });
+    document.getElementById("empty-state").style.display = visible>0 ? "none" : "";
   }
 
-  // Region buttons
-  var regionAll = document.querySelector('[data-region-filter="all"]');
-  document.querySelectorAll('[data-region-filter]').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      handleToggle(this, state.regions, regionAll);
+  function bindChips(attr, key){
+    document.querySelectorAll("[data-"+attr+"]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        state[key] = btn.getAttribute("data-"+attr);
+        document.querySelectorAll("[data-"+attr+"]").forEach(function(b){b.classList.remove("active");});
+        btn.classList.add("active");
+        applyFilter();
+      });
     });
-  });
+  }
 
-  // Industry buttons
-  var indAll = document.querySelector('[data-filter="all"]');
-  document.querySelectorAll('[data-filter]').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      handleToggle(this, state.industries, indAll);
-    });
-  });
+  render();
+  bindChips("region-filter","region");
+  bindChips("filter","industry");
+  applyFilter();
 
-  // Scroll-to-top
-  document.getElementById('btn-top').addEventListener('click', function() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById("jump-summary").addEventListener("click", function(){
+    document.getElementById("summary-box").scrollIntoView({behavior:"smooth", block:"start"});
   });
-
-  applyFilters();
 })();
 </script>
 </body>
